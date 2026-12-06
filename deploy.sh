@@ -16,8 +16,10 @@ tes_points.json"
 
 # kode + html
 cp "$SRC/index.html" "$DST/index.html"
-rsync -a --delete "$SRC/css/" "$DST/css/" 2>/dev/null || { rm -rf "$DST/css"; cp -r "$SRC/css" "$DST/css"; }
-rsync -a --delete "$SRC/js/" "$DST/js/" 2>/dev/null || { rm -rf "$DST/js"; cp -r "$SRC/js" "$DST/js"; }
+cp "$SRC/README.md" "$DST/README.md"
+for d in css js docs database; do
+  rsync -a --delete "$SRC/$d/" "$DST/$d/" 2>/dev/null || { rm -rf "$DST/$d"; cp -r "$SRC/$d" "$DST/$d"; }
+done
 
 # data
 mkdir -p "$DST/webgis_data"
