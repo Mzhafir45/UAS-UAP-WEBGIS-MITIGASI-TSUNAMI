@@ -99,6 +99,7 @@ webgis/
 │   ├── 02_seed.sql         # data siap import (dibuat otomatis)
 │   ├── generate_seed.py    # generator 02_seed.sql dari GeoJSON/CSV
 │   └── QUERIES.md          # query spasial untuk presentasi
+├── screenshots/            # screenshot isi database
 └── docs/                   # screenshot untuk README
 ```
 
@@ -168,6 +169,15 @@ python database/generate_seed.py
 | curah_hujan | 12 |
 
 Semua geometri memakai SRID 4326 (WGS 84) dengan index GIST.
+
+![Isi database](screenshots/05-database.png)
+
+Keluaran `psql` di atas diambil langsung dari database `webgis_tsunami` yang berjalan
+lokal — termasuk zona rawan yang luasnya dihitung PostGIS (`ST_Area`), centroid
+permukiman (`ST_Centroid`), radius layanan (`ST_DWithin`), dan irisan zona (`ST_Intersects`).
+
+Catatan: database ini berisi 8 tabel + 9 index GIST; tabel `spatial_ref_sys` adalah
+bawaan PostGIS (8.500 baris referensi sistem koordinat), bukan data aplikasi.
 
 ---
 
