@@ -17,7 +17,7 @@ tes_points.json"
 # kode + html
 cp "$SRC/index.html" "$DST/index.html"
 cp "$SRC/README.md" "$DST/README.md"
-for d in css js docs database; do
+for d in css js docs database screenshots; do
   rsync -a --delete "$SRC/$d/" "$DST/$d/" 2>/dev/null || { rm -rf "$DST/$d"; cp -r "$SRC/$d" "$DST/$d"; }
 done
 
