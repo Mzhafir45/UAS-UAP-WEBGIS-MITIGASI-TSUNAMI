@@ -1,0 +1,102 @@
+[
+ {
+  "id": 1,
+  "lon": 105.499758,
+  "lat": -5.648525,
+  "elevasi": 20,
+  "layer": "sarana_ibadah",
+  "nama": "sarana_ibadah",
+  "desa": "",
+  "kecamatan": "Kalianda"
+ },
+ {
+  "id": 2,
+  "lon": 105.680089,
+  "lat": -5.828762,
+  "elevasi": 20,
+  "layer": "sarana_ibadah",
+  "nama": "sarana_ibadah",
+  "desa": "",
+  "kecamatan": "Raja Basa"
+ },
+ {
+  "id": 3,
+  "lon": 105.649987,
+  "lat": -5.672187,
+  "elevasi": 20,
+  "layer": "sarana_ibadah",
+  "nama": "sarana_ibadah",
+  "desa": "",
+  "kecamatan": "Kalianda"
+ },
+ {
+  "id": 4,
+  "lon": 105.588906,
+  "lat": -5.764018,
+  "elevasi": 20,
+  "layer": "sarana_ibadah",
+  "nama": "sarana_ibadah",
+  "desa": "",
+  "kecamatan": "Kalianda"
+ },
+ {
+  "id": 5,
+  "lon": 105.574011,
+  "lat": -5.62123,
+  "elevasi": 20,
+  "layer": "sarana_ibadah",
+  "nama": "sarana_ibadah",
+  "desa": "",
+  "kecamatan": "Kalianda"
+ },
+ {
+  "id": 6,
+  "lon": 105.58211,
+  "lat": -5.693011,
+  "elevasi": 10,
+  "layer": "pendidikan",
+  "nama": "pendidikan",
+  "desa": "",
+  "kecamatan": "Kalianda"
+ },
+ {
+  "id": 7,
+  "lon": 105.596113,
+  "lat": -5.805778,
+  "elevasi": 50,
+  "layer": "pemerintahan",
+  "nama": "pemerintahan",
+  "desa": "",
+  "kecamatan": "Raja Basa"
+ },
+ {
+  "id": 8,
+  "lon": 105.636783,
+  "lat": -5.728169,
+  "elevasi": 20,
+  "layer": "sarana_ibadah",
+  "nama": "sarana_ibadah",
+  "desa": "",
+  "kecamatan": "Kalianda"
+ },
+ {
+  "id": 9,
+  "lon": 105.526266,
+  "lat": -5.684236,
+  "elevasi": 20,
+  "layer": "sarana_ibadah",
+  "nama": "sarana_ibadah",
+  "desa": "",
+  "kecamatan": "Kalianda"
+ },
+ {
+  "id": 10,
+  "lon": 105.602001,
+  "lat": -5.662701,
+  "elevasi": 20,
+  "layer": "sarana_ibadah",
+  "nama": "sarana_ibadah",
+  "desa": "",
+  "kecamatan": "Kalianda"
+ }
+]

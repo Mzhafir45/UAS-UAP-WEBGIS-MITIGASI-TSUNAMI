@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS Mitigasi Tsunami - Kalianda & Rajabasa</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="mb-0"><i class="bi bi-map me-2"></i>WebGIS Mitigasi Tsunami</h1>
+            <small>Kalianda & Rajabasa, Kab. Lampung Selatan</small>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+            <button class="btn btn-sm btn-outline-light sidebar-toggle d-none" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside id="sidebar">
+            <div class="sidebar-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-layers me-2"></i>Kontrol Layer</h5>
+            </div>
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h6>Peta Dasar</h6>
+                    <label class="layer-item active" data-layer="basemap-osm">
+                        <span class="layer-color" style="background:#73b732;"></span> OpenStreetMap
+                    </label>
+                    <label class="layer-item" data-layer="basemap-sat">
+                        <span class="layer-color" style="background:#1a73e8;"></span> Satelit (ESRI)
+                    </label>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>P1 Lokasi Studi</h6>
+                    <label class="layer-item active" data-layer="batas_kecamatan">
+                        <span class="layer-color" style="background:#2c3e50;"></span> Batas Kecamatan
+                    </label>
+                    <label class="layer-item active" data-layer="batas_desakel">
+                        <span class="layer-color" style="background:#7f8c8d;"></span> Batas Desa/Kelurahan
+                    </label>
+                    <label class="layer-item active" data-layer="garis_pantai">
+                        <span class="layer-color" style="background:#3498db;"></span> Garis Pantai
+                    </label>
+                    <label class="layer-item" data-layer="jalan">
+                        <span class="layer-color" style="background:#f39c12;"></span> Jaringan Jalan
+                    </label>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>P2 Fasilitas & TES</h6>
+                    <label class="layer-item" data-layer="pendidikan">
+                        <span class="layer-color" style="background:#e74c3c;"></span> Pendidikan
+                    </label>
+                    <label class="layer-item" data-layer="sarana_ibadah">
+                        <span class="layer-color" style="background:#8e44ad;"></span> Sarana Ibadah
+                    </label>
+                    <label class="layer-item" data-layer="pemerintahan">
+                        <span class="layer-color" style="background:#2c3e50;"></span> Pemerintahan
+                    </label>
+                    <label class="layer-item" data-layer="arena_olahraga">
+                        <span class="layer-color" style="background:#16a085;"></span> Arena Olahraga
+                    </label>
+                    <label class="layer-item active" data-layer="titik_evakuasi">
+                        <span class="layer-color" style="background:#27ae60;"></span> Titik Evakuasi (TES)
+                    </label>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>P3 Permukiman Terdampak</h6>
+                    <label class="layer-item active" data-layer="permukiman">
+                        <span class="layer-color" style="background:#e67e22;"></span> Permukiman
+                    </label>
+                    <label class="layer-item active" data-layer="zona_rawan">
+                        <span class="layer-color" style="background:#c0392b;"></span> Zona Rawan Tsunami (buffer pantai)
+                    </label>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>P4 Rute Evakuasi</h6>
+                    <label class="layer-item active" data-layer="service_area">
+                        <span class="layer-color" style="background:#2980b9;"></span> Service Area (15 menit)
+                    </label>
+                    <label class="layer-item active" data-layer="rute_evakuasi">
+                        <span class="layer-color" style="background:#28b463;"></span> Rekomendasi Rute Evakuasi
+                    </label>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>P5 Dinamis Curah Hujan 2025</h6>
+                    <div id="slider-container">
+                        <input type="range" class="form-range" id="timeSlider" min="0" max="11" value="0" step="1">
+                        <div class="slider-labels" id="sliderLabels"></div>
+                    </div>
+                    <div id="chart-container"><canvas id="rainfallChart"></canvas></div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>Rekomendasi Rute Evakuasi</h6>
+                    <div id="rekom-summary" class="small"></div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>Info Rute Terpilih</h6>
+                    <div id="route-info" style="display:none;">
+                        <div id="route-alerts"></div>
+                        <div class="text-muted small">Klik titik di peta untuk mencari rute evakuasi ke TES terdekat.</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>Demo Input Data Baru</h6>
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text">Periode</span>
+                        <input type="month" class="form-control" id="demoPeriod" value="2026-01">
+                    </div>
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text">Curah Hujan (mm)</span>
+                        <input type="number" class="form-control" id="demoRainfall" step="0.01" placeholder="324.65">
+                    </div>
+                    <button class="btn btn-primary btn-sm-custom w-100" id="btnAddDemo">
+                        <i class="bi bi-plus-circle me-1"></i> Tambah & Perbarui Peta
+                    </button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h6>Legenda Zona Rawan</h6>
+                    <div class="legend-item"><span class="legend-color" style="background:#fee5d9;"></span> Rendah (1.000–1.500 m)</div>
+                    <div class="legend-item"><span class="legend-color" style="background:#fc9272;"></span> Sedang (500–1.000 m)</div>
+                    <div class="legend-item"><span class="legend-color" style="background:#de2d26;"></span> Tinggi (0–500 m)</div>
+                </div>
+            </div>
+        </aside>
+
+        <div id="map"></div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div>Memuat data spasial...</div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/@turf/turf@7.1.0/turf.min.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
