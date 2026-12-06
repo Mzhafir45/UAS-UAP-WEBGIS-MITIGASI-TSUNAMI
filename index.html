@@ -132,6 +132,26 @@
                 </div>
 
                 <div class="sidebar-section">
+                    <h6>Kelola Titik Evakuasi (TES)</h6>
+                    <div class="d-grid gap-2 mb-2">
+                        <button class="btn btn-outline-success btn-sm-custom" id="btnTesAdd">
+                            <i class="bi bi-plus-circle me-1"></i> Tambah TES (klik peta)
+                        </button>
+                        <button class="btn btn-outline-warning btn-sm-custom" id="btnTesMove">
+                            <i class="bi bi-arrows-move me-1"></i> Pindah TES (seret marker)
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm-custom" id="btnTesDelete">
+                            <i class="bi bi-trash me-1"></i> Hapus TES terpilih
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm-custom" id="btnTesReset">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Kembalikan ke data awal
+                        </button>
+                    </div>
+                    <div class="small text-muted" id="tesEditStatus">-</div>
+                    <div class="small text-muted mt-1">Hijau: asli · Oranye: dipindah · Biru: baru</div>
+                </div>
+
+                <div class="sidebar-section">
                     <h6>Legenda Zona Rawan</h6>
                     <div class="legend-item"><span class="legend-color" style="background:#fee5d9;"></span> Rendah (1.000–1.500 m)</div>
                     <div class="legend-item"><span class="legend-color" style="background:#fc9272;"></span> Sedang (500–1.000 m)</div>

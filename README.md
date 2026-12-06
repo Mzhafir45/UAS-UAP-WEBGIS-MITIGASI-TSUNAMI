@@ -46,6 +46,16 @@ curah hujan memengaruhi faktor kecepatan evakuasi (0,8× saat hujan tinggi, 0,9�
 
 ![Curah hujan](docs/03-curah-hujan.png)
 
+**Data spasial dinamis — kelola TES dari web**
+Titik evakuasi dapat dikelola langsung dari aplikasi tanpa menyentuh berkas GeoJSON:
+
+- **Tambah** — klik *Tambah TES*, lalu klik di peta; titik baru langsung tergambar (biru)
+- **Pindah** — klik *Pindah TES*, seret marker ke lokasi baru (oranye)
+- **Hapus** — klik marker, lalu *Hapus TES terpilih*
+- **Reset** — kembalikan seluruh titik ke data awal
+
+Suntingan disimpan di `localStorage` sehingga tetap ada setelah halaman dimuat ulang.
+
 **Pencarian & lokasi**
 Pencarian desa, daftar permukiman bertanda underserved, dan tombol lokasi pengguna.
 
@@ -80,6 +90,7 @@ webgis/
 │   ├── graph-router.js     # Dijkstra pada graph jalan
 │   ├── routing.js          # rute evakuasi + service area
 │   ├── tes.js              # marker titik evakuasi
+│   ├── tes-edit.js         # tambah/pindah/hapus TES lewat web
 │   ├── ui.js               # panel samping, statistik, grafik
 │   └── main.js             # titik masuk aplikasi
 ├── webgis_data/            # GeoJSON, CSV, graph jalan

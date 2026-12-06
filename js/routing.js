@@ -8,6 +8,11 @@ import { routesToTES } from "./graph-router.js";
 let routeLayers = [];
 
 export function onMapClick(e) {
+  // mode tambah TES aktif: klik peta menaruh titik evakuasi baru, bukan routing
+  if (state.tesEditMode === "tambah") {
+    import("./tes-edit.js").then(m => m.handleTESAdd(e.latlng));
+    return;
+  }
   if (!state.routingGraph) return;
   calculateRoutes(e.latlng);
 }
