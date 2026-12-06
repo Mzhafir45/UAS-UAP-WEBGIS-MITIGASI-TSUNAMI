@@ -1,0 +1,13 @@
+periode,pcode,kabupaten,curah_hujan_mm,rata_rata_historis_mm,anomali_persen,kategori_hujan,faktor_kecepatan_evakuasi,status
+2025-01,ID1801,Lampung Selatan,447.575,291.43958,53.57,Tinggi (300-500 mm),0.8,final
+2025-02,ID1801,Lampung Selatan,326.27502,287.6379,13.43,Tinggi (300-500 mm),0.8,final
+2025-03,ID1801,Lampung Selatan,454.21252,324.4754,39.98,Tinggi (300-500 mm),0.8,final
+2025-04,ID1801,Lampung Selatan,265.0375,284.13666,-6.72,Menengah (100-300 mm),0.9,final
+2025-05,ID1801,Lampung Selatan,242.075,203.44875,18.99,Menengah (100-300 mm),0.9,final
+2025-06,ID1801,Lampung Selatan,213.0625,140.77042,51.35,Menengah (100-300 mm),0.9,final
+2025-07,ID1801,Lampung Selatan,146.29999,125.730415,16.36,Menengah (100-300 mm),0.9,final
+2025-08,ID1801,Lampung Selatan,401.875,122.86208,227.09,Tinggi (300-500 mm),0.8,final
+2025-09,ID1801,Lampung Selatan,308.725,135.32375,128.14,Tinggi (300-500 mm),0.8,final
+2025-10,ID1801,Lampung Selatan,236.84999,197.18668,20.11,Menengah (100-300 mm),0.9,final
+2025-11,ID1801,Lampung Selatan,361.16248,316.1821,14.23,Tinggi (300-500 mm),0.8,final
+2025-12,ID1801,Lampung Selatan,366.025,330.1471,10.87,Tinggi (300-500 mm),0.8,final
