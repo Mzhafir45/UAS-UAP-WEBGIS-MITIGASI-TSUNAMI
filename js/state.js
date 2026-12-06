@@ -12,4 +12,4 @@ export const state = {
   serviceAreaLayer: null,
   routingControl: null,
   rainfallChart: null
-};
+};// test
