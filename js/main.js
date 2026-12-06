@@ -3,6 +3,7 @@ import { state } from "./state.js";
 import { initMap, buildLayers, applySidebarVisibility } from "./map.js";
 import { loadAllGeoJSON, loadRainfallData } from "./data.js";
 import { buildTESFromData } from "./tes.js";
+import { initTESEditor } from "./tes-edit.js";
 import { buildServiceArea } from "./routing.js";
 import { loadGraph } from "./graph-router.js";
 import { DATA_PATH } from "./config.js";
@@ -19,6 +20,7 @@ async function loadAllData() {
     await Promise.all([loadAllGeoJSON(), loadRainfallData()]);
     buildLayers();
     await buildTESFromData();
+    initTESEditor();
     // peta indeks perm_id -> rute (dipakai popup permukiman)
     state.permukimanRoute = (state.geojsonCache.rute_evakuasi?.features || []).map(f => f.properties);
     buildServiceArea();
